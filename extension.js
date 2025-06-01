@@ -49,7 +49,8 @@ function activate(context) {
                 'decorators.memoization': ['memoization'],
                 'decorators.retry': ['retry'],
                 'decorators.access_control': ['access_control'],
-                'decorators': ['decorators.timer', 'decorators.logging', 'decorators.memoization', 'decorators.retry', 'decorators.access_control']
+                'decorators.strict_types': ['strict_types'],
+                'decorators': ['decorators.timer', 'decorators.logging', 'decorators.memoization', 'decorators.retry', 'decorators.access_control', 'decorators.strict_types']
             };
             // Get active decorators (simplified version)
             var decorators = Object.values(availableDecorators).flat().map(function (d) {
