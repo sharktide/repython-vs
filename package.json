@@ -2,7 +2,7 @@
   "name": "restructuredpython",
   "displayName": "reStructuredPython",
   "description": "Support for the language reStructuredPython",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "publisher": "RihaanMeher",
   "icon": "icons/icon.png",
   "repository": {
@@ -16,6 +16,7 @@
     "vscode": "^1.90.0"
   },
   "main": "extension.js",
+  "browser": "extension.js",
   "categories": [
     "Programming Languages"
   ],
