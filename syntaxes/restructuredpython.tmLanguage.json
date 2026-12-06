@@ -1,175 +1,209 @@
 {
-    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-    "name": "reStructuredPython",
-    "patterns": [
-      { "include": "#storage" },
-      { "include": "#keywords" },
-      { "include": "#functions" },
-      { "include": "#variables" },
-      { "include": "#numbers" },
-      { "include": "#strings" },
-      { "include": "#comments" },
-      { "include": "#braces" },
-      { "include": "#parentheses" }
-    ],
-    "repository": {
-      "storage": {
-        "patterns": [
-          {
-            "name": "storage.control.restructuredpython",
-            "match": "\\b(if|for|while|def|elif|else|class|with|import|include|match|case|None|and|as|global|from|in|is|lambda|nonlocal|not|or)\\b|\\|>"
-
-          }
-        ]
-      },
-      "keywords": {
-        "patterns": [
-          {
-            "name": "keyword.control.restructuredpython",
-            "match": "\\b(True|False|pass|assert|async|await|break|continue|del|raise|return|yield)\\b"
-          }
-        ]
-      },
-      "functions": {
-        "patterns": [
-          {
-            "name": "entity.name.function.restructuredpython",
-            "match": "\\bdef\\s+([A-Za-z_][A-Za-z0-9_]*)\\b"
-          }
-        ]
-      },
-	  "variables": {
-		"patterns": [
-		  {
-			"name": "variable.restructuredpython",
-			"match": "(?<!\\.|\\d)\\b[A-Za-z_][A-Za-z0-9_]*\\b(?!\\s*\\()"
-		  }
-		]
-	  },
-      "numbers": {
-        "patterns": [
-          {
-            "name": "constant.numeric.restructuredpython",
-            "match": "\\b\\d+\\b"
-          }
-        ]
-      },
-      "strings": {
-        "patterns": [
-          {
-            "name": "string.quoted.double.restructuredpython",
-            "begin": "\"\"\"",
-            "end": "\"\"\"",
-            "patterns": [
-              {
-                "name": "constant.character.escape.restructuredpython",
-                "match": "\\\\."
-              }
-            ]
-          },
-          {
-            "name": "string.quoted.single.restructuredpython",
-            "begin": "'''",
-            "end": "'''",
-            "patterns": [
-              {
-                "name": "constant.character.escape.restructuredpython",
-                "match": "\\\\."
-              }
-            ]
-          },
-          {
-            "name": "string.quoted.double.singleline.restructuredpython",
-            "begin": "\"",
-            "end": "\"",
-            "patterns": [
-              {
-                "name": "constant.character.escape.restructuredpython",
-                "match": "\\\\."
-              }
-            ]
-          },
-          {
-            "name": "string.quoted.single.singleline.restructuredpython",
-            "begin": "'",
-            "end": "'",
-            "patterns": [
-              {
-                "name": "constant.character.escape.restructuredpython",
-                "match": "\\\\."
-              }
-            ]
-          }
-        ]
-      },
-      "comments": {
-        "patterns": [
-          {
-            "name": "comment.line.restructuredpython",
-            "begin": "#",
-            "end": "$"
-          },
-          {
-            "name": "comment.block.documentation.restructuredpython",
-            "begin": "\"\"\"",
-            "end": "\"\"\"",
-            "patterns": [
-              {
-                "name": "comment.block.documentation.restructuredpython",
-                "match": ".+"
-              }
-            ]
-          },
-          {
-            "name": "comment.block.documentation.restructuredpython",
-            "begin": "'''",
-            "end": "'''",
-            "patterns": [
-              {
-                "name": "comment.block.documentation.restructuredpython",
-                "match": ".+"
-              }
-            ]
-          },
-          {
-            "name": "comment.block.restructuredpython",
-            "begin": "/\\*",
-            "end": "\\*/",
-            "beginCaptures": {
-              "0": {
-                "name": "punctuation.definition.comment.begin.restructuredpython"
-              }
-            },
-            "endCaptures": {
-              "0": {
-                "name": "punctuation.definition.comment.end.restructuredpython"
-              }
-            },
-            "patterns": [
-              {
-                "name": "comment.block.documentation.restructuredpython",
-                "match": "/\\*\\*"
-              }
-            ]
-          }
-        ]
-      },
-      "braces": {
-        "patterns": [
-          {
-            "name": "punctuation.definition.block.restructuredpython",
-            "match": "[{}]"
-          }
-        ]
-      },
-      "parentheses": {
-        "patterns": [
-          {
-            "name": "punctuation.definition.group.restructuredpython",
-            "match": "[()]"
-          }
-        ]
-      }
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "reStructuredPython",
+  "patterns": [
+    {
+      "include": "#comments"
     },
-    "scopeName": "source.restructuredpython"
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#directive"
+    },
+    {
+      "include": "#pipeline"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#storage"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#braces"
+    },
+    {
+      "include": "#parentheses"
+    }
+  ],
+  "repository": {
+    "storage": {
+      "patterns": [
+        {
+          "name": "storage.control.restructuredpython",
+          "match": "\\b(if|for|while|def|elif|else|class|with|import|include|match|case|and|as|global|from|in|is|lambda|nonlocal|not|or|try|except|finally)\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.restructuredpython",
+          "match": "\\b(True|False|None|pass|assert|async|await|break|continue|del|raise|return|yield)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "match": "\\b(def)\\s+([\\p{L}_][\\p{L}\\p{N}\\p{M}_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.restructuredpython"
+            },
+            "2": {
+              "name": "entity.name.function.restructuredpython"
+            }
+          }
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.restructuredpython",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.restructuredpython",
+          "begin": "(?i:(?:fr|rf|tr|rt|[rubft])?)\"\"\"",
+          "end": "\"\"\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.restructuredpython",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.restructuredpython",
+          "begin": "(?i:(?:fr|rf|tr|rt|[rubft])?)'''",
+          "end": "'''",
+          "patterns": [
+            {
+              "name": "constant.character.escape.restructuredpython",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.double.singleline.restructuredpython",
+          "begin": "(?i:(?:fr|rf|tr|rt|[rubft])?)\"",
+          "end": "\"|$",
+          "patterns": [
+            {
+              "name": "constant.character.escape.restructuredpython",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.singleline.restructuredpython",
+          "begin": "(?i:(?:fr|rf|tr|rt|[rubft])?)'",
+          "end": "'|$",
+          "patterns": [
+            {
+              "name": "constant.character.escape.restructuredpython",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.restructuredpython",
+          "begin": "#",
+          "end": "$"
+        },
+        {
+          "name": "comment.block.restructuredpython",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.begin.restructuredpython"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.end.restructuredpython"
+            }
+          },
+          "patterns": [
+            {
+              "name": "comment.block.documentation.restructuredpython",
+              "match": "/\\*\\*"
+            }
+          ]
+        }
+      ]
+    },
+    "braces": {
+      "patterns": [
+        {
+          "name": "punctuation.definition.block.restructuredpython",
+          "match": "[{}]"
+        }
+      ]
+    },
+    "parentheses": {
+      "patterns": [
+        {
+          "name": "punctuation.definition.group.restructuredpython",
+          "match": "[()\\[\\]]"
+        }
+      ]
+    },
+    "directive": {
+      "patterns": [
+        {
+          "name": "meta.directive.optimize.restructuredpython",
+          "begin": "^\\s*(<OPTIMIZE)\\b",
+          "end": ">|$",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.directive.restructuredpython"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#strings"
+            },
+            {
+              "include": "#numbers"
+            },
+            {
+              "include": "#keywords"
+            },
+            {
+              "name": "variable.parameter.restructuredpython",
+              "match": "\\b(profile|gct|trace|cache|parallel|multithreading|unroll)\\b"
+            }
+          ]
+        }
+      ]
+    },
+    "pipeline": {
+      "patterns": [
+        {
+          "name": "keyword.operator.pipeline.restructuredpython",
+          "match": "\\|>"
+        }
+      ]
+    }
+  },
+  "scopeName": "source.restructuredpython"
 }

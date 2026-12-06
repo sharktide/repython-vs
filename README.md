@@ -1,31 +1,11 @@
-# restructuredpython
+# reStructuredPython for VS Code
 
-The langugae pack for the new fork of python, reStructuredPython
+Syntax highlighting, Unicode-aware document symbols, header completions, snippets and lightweight diagnostics for REPY and header files.
 
+The extension runs locally in the editor and does not execute source or send it to a service. Its conservative diagnostics are not a substitute for the compiler. Compiler-specific features depend on the installed package version.
 
-## Known Issues
+Install the compiler with `python -m pip install restructuredpython`. See [documentation](https://restructuredpython.readthedocs.io) and [compiler development](https://github.com/sharktide/restructuredpython/pull/136), which is not yet a published release.
 
-None (so far)
+Set `restructuredpython.diagnostics.enabled` to false to disable lightweight diagnostics. Run `npm test` for scanner regressions. JavaScript is the canonical source; no transpilation step is required.
 
-## License
-
-Copyright 2025 Rihaan Meher
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-
-## Release Notes
-
-
-### 1.0.0
-
-Initial release
+Licensed under [Apache-2.0](LICENSE).
