@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add pipeline and optimization highlighting, Unicode-aware symbols, contextual completions and snippets.
+- Conservative diagnostics, per-document state, and regression CI.
+
+
 All notable changes to the "restructuredpython" extension will be documented in this file. Versions older than 1.2.0 will not be documented.
 
 # 2.1.0

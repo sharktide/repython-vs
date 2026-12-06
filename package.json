@@ -1,7 +1,7 @@
 {
   "name": "restructuredpython",
   "displayName": "reStructuredPython",
-  "description": "Support for the language reStructuredPython",
+  "description": "Syntax highlighting, snippets, completions and diagnostics for reStructuredPython",
   "version": "2.2.2",
   "publisher": "RihaanMeher",
   "icon": "icons/icon.png",
@@ -48,6 +48,33 @@
         "scopeName": "source.restructuredpython",
         "path": "./syntaxes/restructuredpython.tmLanguage.json"
       }
-    ]
+    ],
+    "snippets": [
+      {
+        "language": "restructuredpython",
+        "path": "./snippets/repy.json"
+      }
+    ],
+    "configuration": {
+      "title": "reStructuredPython",
+      "properties": {
+        "restructuredpython.diagnostics.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable conservative REPY diagnostics without executing code."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
   }
 }

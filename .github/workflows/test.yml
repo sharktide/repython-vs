@@ -1,0 +1,21 @@
+name: Extension tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: node --check extension.js && node --check errorChecker.js && node --check lexer.js
+      - run: node -e "for (const path of ['package.json','language-configuration.json','syntaxes/restructuredpython.tmLanguage.json','snippets/repy.json']) JSON.parse(require('fs').readFileSync(path,'utf8'))"

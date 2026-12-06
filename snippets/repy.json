@@ -1,0 +1,46 @@
+{
+  "REPY function": {
+    "prefix": "repydef",
+    "body": [
+      "def ${1:name}(${2:args}) {",
+      "    $0",
+      "}"
+    ]
+  },
+  "REPY if": {
+    "prefix": "repyif",
+    "body": [
+      "if ${1:condition} {",
+      "    $0",
+      "}"
+    ]
+  },
+  "REPY for": {
+    "prefix": "repyfor",
+    "body": [
+      "for ${1:item} in ${2:items} {",
+      "    $0",
+      "}"
+    ]
+  },
+  "Header": {
+    "prefix": "include",
+    "body": [
+      "include '${1:header.cdata}'",
+      "$0"
+    ]
+  },
+  "Pipeline": {
+    "prefix": "pipe",
+    "body": [
+      "${1:value} |> ${2:transform}"
+    ]
+  },
+  "Optimization": {
+    "prefix": "optimize",
+    "body": [
+      "<OPTIMIZE ${1:profile=True}>",
+      "$0"
+    ]
+  }
+}
