@@ -66,6 +66,6 @@ Compiler repository: https://github.com/sharktide/restructuredpython
 Run npm install and npm test (Node 20+). Tests cover the manifest,
 command arguments, workspace trust, snippets and TextMate tokenization of
 the extension's custom syntax. VS Code's bundled Python grammar is used
-in the editor; the test fixture supplies a small stand-in for that grammar.
+in the editor; tests run against both a small stand-in and a pinned copy of VS Code's actual Python grammar in CI.
 
 License: Apache-2.0.

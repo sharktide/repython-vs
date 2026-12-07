@@ -42,7 +42,7 @@
     "strings": {
       "patterns": [
         {
-          "include": "source.python#strings"
+          "include": "source.python#string"
         }
       ]
     },
@@ -64,7 +64,7 @@
           },
           "patterns": [
             {
-              "include": "source.python#strings"
+              "include": "source.python#string"
             },
             {
               "name": "variable.parameter.directive.restructuredpython",

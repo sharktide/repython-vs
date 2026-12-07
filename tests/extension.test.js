@@ -52,8 +52,10 @@ test("hover operator detection and required snippets",()=>{
 test("TextMate REPY tokens, Python strings and comments",async()=>{
     const wasm=fs.readFileSync(require.resolve("vscode-oniguruma/release/onig.wasm"));
     await onig.loadWASM(wasm.buffer.slice(wasm.byteOffset,wasm.byteOffset+wasm.byteLength));
-    const python={scopeName:"source.python",patterns:[{include:"#strings"},{name:"keyword.control.python",match:"\\b(?:if|for|def|return)\\b"}],repository:{strings:{patterns:[{name:"string.quoted.double.python",begin:'"',end:'"'},{name:"string.quoted.single.python",begin:"'",end:"'"}]}}};
-    const registry=new tm.Registry({onigLib:Promise.resolve({createOnigScanner:s=>new onig.OnigScanner(s),createOnigString:s=>new onig.OnigString(s)}),loadGrammar:async scope=>scope===grammar.scopeName?grammar:scope==="source.python"?python:null});
+    const python={scopeName:"source.python",patterns:[{include:"#string"},{name:"keyword.control.python",match:"\\b(?:if|for|def|return)\\b"}],repository:{string:{patterns:[{name:"string.quoted.double.python",begin:'"',end:'"'},{name:"string.quoted.single.python",begin:"'",end:"'"}]}}};
+    const injection = require("../syntaxes/repy-injection.tmLanguage.json");
+    const actual = process.env.REPY_PYTHON_GRAMMAR ? JSON.parse(fs.readFileSync(process.env.REPY_PYTHON_GRAMMAR,"utf8")) : python;
+    const registry=new tm.Registry({getInjections:scope=>scope===grammar.scopeName?[injection.scopeName]:[],onigLib:Promise.resolve({createOnigScanner:s=>new onig.OnigScanner(s),createOnigString:s=>new onig.OnigString(s)}),loadGrammar:async scope=>scope===grammar.scopeName?grammar:scope==="source.python"?actual:scope===injection.scopeName?injection:null});
     const loaded=await registry.loadGrammar(grammar.scopeName);
     function scopes(line,fragment){
         const start=line.indexOf(fragment);
@@ -65,7 +67,7 @@ test("TextMate REPY tokens, Python strings and comments",async()=>{
     assert.ok(scopes("x ??= 1","??=").includes("keyword.operator.assignment.null.restructuredpython"));
     assert.ok(scopes("x |> f(?)","|>").includes("keyword.operator.pipeline.restructuredpython"));
     assert.ok(scopes("x |> f(?)","?").includes("variable.language.placeholder.restructuredpython"));
-    assert.ok(scopes('x = "??="',"??=").includes("string.quoted.double.python"));
+    assert.ok(scopes('x = "??="',"??=").some(scope=>scope.startsWith("string.")));
     assert.ok(scopes("# |>","|>").includes("comment.line.number-sign.python"));
     assert.ok(scopes("<OPTIMIZE native=True>","OPTIMIZE").includes("keyword.control.directive.restructuredpython"));
     assert.ok(!scopes("until = 1","until").includes("keyword.control.restructuredpython"));

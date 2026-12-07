@@ -15,6 +15,10 @@ jobs:
           node-version: "20"
       - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npm test
+      - name: Check against the pinned VS Code Python grammar
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/microsoft/vscode/54245a2083e92fd057f732a9fbdd41ef1a995fe4/extensions/python/syntaxes/MagicPython.tmLanguage.json -o "$RUNNER_TEMP/python-grammar.json"
+          REPY_PYTHON_GRAMMAR="$RUNNER_TEMP/python-grammar.json" npm test
       - run: node --check extension.js
   examples:
     runs-on: ubuntu-latest
