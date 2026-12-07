@@ -36,10 +36,11 @@ function featureAt(line, offset) {
         if (offset >= match.index && offset < match.index + match[0].length) return match[0];
     }
 }
+function isFilesystem(uri) { return uri.scheme === "file" || (uri.scheme === "vscode-remote" && Boolean(vscode.env.remoteName)); }
 async function selectedFile(project) {
     const doc = vscode.window.activeTextEditor?.document;
     if (project) {
-        if (doc && doc.uri.scheme === "file" && path.basename(doc.uri.fsPath) === "repyconfig.toml") {
+        if (doc && isFilesystem(doc.uri) && path.basename(doc.uri.fsPath) === "repyconfig.toml") {
             if (doc.isDirty) { vscode.window.showWarningMessage("Save repyconfig.toml before running a REPY task."); return; }
             return doc.uri;
         }
@@ -58,7 +59,7 @@ async function runTask(action) {
     if (!vscode.workspace.isTrusted) { vscode.window.showWarningMessage("REPY tasks require a trusted workspace."); return; }
     const uri = await selectedFile(action.endsWith("Project"));
     if (!uri) return;
-    if (uri.scheme !== "file") { vscode.window.showWarningMessage("REPY tasks require a filesystem file in the extension host."); return; }
+    if (!isFilesystem(uri)) { vscode.window.showWarningMessage("REPY tasks require a filesystem file in the extension host."); return; }
     const spec = commandSpec(action, uri.fsPath, getSettings(uri));
     if (typeof spec.executable !== "string" || !spec.executable.trim()) { vscode.window.showWarningMessage("Configure a REPY executable path first."); return; }
     const scope = vscode.workspace.getWorkspaceFolder(uri) || vscode.TaskScope.Global;
