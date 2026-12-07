@@ -1,0 +1,22 @@
+{
+  "scopeName": "restructuredpython.injection",
+  "injectionSelector": "L:source.restructuredpython -comment -string",
+  "patterns": [
+    {
+      "name": "keyword.operator.assignment.null.restructuredpython",
+      "match": "\\?\\?="
+    },
+    {
+      "name": "keyword.operator.coalescing.restructuredpython",
+      "match": "\\?\\?"
+    },
+    {
+      "name": "keyword.operator.pipeline.restructuredpython",
+      "match": "\\|>"
+    },
+    {
+      "name": "variable.language.placeholder.restructuredpython",
+      "match": "\\?"
+    }
+  ]
+}

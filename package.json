@@ -1,8 +1,8 @@
 {
   "name": "restructuredpython",
   "displayName": "reStructuredPython",
-  "description": "Support for the language reStructuredPython",
-  "version": "2.2.2",
+  "description": "Python-first reStructuredPython syntax, snippets, language help and compiler tasks",
+  "version": "2.3.0",
   "publisher": "RihaanMeher",
   "icon": "icons/icon.png",
   "repository": {
@@ -16,7 +16,6 @@
     "vscode": "^1.90.0"
   },
   "main": "extension.js",
-  "browser": "extension.js",
   "categories": [
     "Programming Languages"
   ],
@@ -30,9 +29,7 @@
         ],
         "extensions": [
           ".repy",
-          ".d.repy",
           ".cdata",
-          ".f.repy",
           ".repyconfig"
         ],
         "configuration": "./language-configuration.json",
@@ -47,7 +44,152 @@
         "language": "restructuredpython",
         "scopeName": "source.restructuredpython",
         "path": "./syntaxes/restructuredpython.tmLanguage.json"
+      },
+      {
+        "scopeName": "restructuredpython.injection",
+        "path": "./syntaxes/repy-injection.tmLanguage.json",
+        "injectTo": [
+          "source.restructuredpython"
+        ]
       }
-    ]
+    ],
+    "commands": [
+      {
+        "command": "restructuredpython.check",
+        "title": "Check Active File",
+        "category": "REPY"
+      },
+      {
+        "command": "restructuredpython.compile",
+        "title": "Compile Active File",
+        "category": "REPY"
+      },
+      {
+        "command": "restructuredpython.run",
+        "title": "Run Active File",
+        "category": "REPY"
+      },
+      {
+        "command": "restructuredpython.inspect",
+        "title": "Inspect Optimizations",
+        "category": "REPY"
+      },
+      {
+        "command": "restructuredpython.checkProject",
+        "title": "Check Project",
+        "category": "REPY"
+      },
+      {
+        "command": "restructuredpython.compileProject",
+        "title": "Compile Project",
+        "category": "REPY"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "restructuredpython.check",
+          "when": "resourceLangId == restructuredpython && isWorkspaceTrusted",
+          "group": "navigation@10"
+        },
+        {
+          "command": "restructuredpython.run",
+          "when": "resourceLangId == restructuredpython && isWorkspaceTrusted",
+          "group": "navigation@11"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "restructuredpython.check",
+          "when": "isWorkspaceTrusted"
+        },
+        {
+          "command": "restructuredpython.compile",
+          "when": "isWorkspaceTrusted"
+        },
+        {
+          "command": "restructuredpython.run",
+          "when": "isWorkspaceTrusted"
+        },
+        {
+          "command": "restructuredpython.inspect",
+          "when": "isWorkspaceTrusted"
+        },
+        {
+          "command": "restructuredpython.checkProject",
+          "when": "isWorkspaceTrusted"
+        },
+        {
+          "command": "restructuredpython.compileProject",
+          "when": "isWorkspaceTrusted"
+        }
+      ]
+    },
+    "snippets": [
+      {
+        "language": "restructuredpython",
+        "path": "./snippets/repy.json"
+      }
+    ],
+    "configuration": {
+      "title": "reStructuredPython",
+      "properties": {
+        "restructuredpython.compilerPath": {
+          "type": "string",
+          "default": "repy",
+          "scope": "machine",
+          "description": "Compiler executable (not a shell command)."
+        },
+        "restructuredpython.runnerPath": {
+          "type": "string",
+          "default": "repycl",
+          "scope": "machine",
+          "description": "Runner executable (not a shell command)."
+        },
+        "restructuredpython.inspectorPath": {
+          "type": "string",
+          "default": "repy-inspect",
+          "scope": "machine",
+          "description": "Inspection executable (not a shell command)."
+        },
+        "restructuredpython.optimization": {
+          "type": "string",
+          "enum": [
+            "project",
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "default": "project",
+          "description": "Explicit command override; project uses the compiler's existing configuration. Inspection defaults to O0."
+        }
+      }
+    }
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Language editing is available; compiler and execution commands require Workspace Trust.",
+      "restrictedConfigurations": [
+        "restructuredpython.compilerPath",
+        "restructuredpython.runnerPath",
+        "restructuredpython.inspectorPath"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Language editing is available; compiler tasks require local or remote filesystem files."
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "vscode-textmate": "9.2.0",
+    "vscode-oniguruma": "2.0.1"
   }
 }

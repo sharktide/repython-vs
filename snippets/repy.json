@@ -1,0 +1,178 @@
+{
+  "Brace function": {
+    "prefix": "repy-def",
+    "body": [
+      "def ${1:name}(${2:args}) {",
+      "    ${0:pass}",
+      "}"
+    ],
+    "description": "Indented brace suite"
+  },
+  "Unless": {
+    "prefix": "unless",
+    "body": [
+      "unless ${1:condition} {",
+      "    ${0:pass}",
+      "}"
+    ],
+    "description": "Negated conditional"
+  },
+  "Until": {
+    "prefix": "until",
+    "body": [
+      "until ${1:condition} {",
+      "    ${0:pass}",
+      "}"
+    ],
+    "description": "Pre-test negated loop"
+  },
+  "Pipeline": {
+    "prefix": "repy-pipe",
+    "body": [
+      "${1:value} |> ${2:callable}"
+    ],
+    "description": "Apply callable"
+  },
+  "Pipeline argument": {
+    "prefix": "repy-placeholder",
+    "body": [
+      "${1:value} |> ${2:callable}(?, ${3:argument})"
+    ],
+    "description": "Single direct argument placeholder"
+  },
+  "None coalescing": {
+    "prefix": "repy-coalesce",
+    "body": [
+      "(${1:name} ?? ${2:default})"
+    ],
+    "description": "Lazy None-only expression"
+  },
+  "None assignment": {
+    "prefix": "repy-default",
+    "body": [
+      "${1:name} ??= ${2:default}"
+    ],
+    "description": "Lazy None-only assignment"
+  },
+  "Constant": {
+    "prefix": "const",
+    "body": [
+      "const ${1:NAME} = ${2:expression}"
+    ],
+    "description": "Bounded compile-time value"
+  },
+  "Compile-time function": {
+    "prefix": "constexpr",
+    "body": [
+      "constexpr ${1:name}(${2:x}) = ${3:x * 2}"
+    ],
+    "description": "Bounded compile-time function"
+  },
+  "Header": {
+    "prefix": "include",
+    "body": [
+      "include '${1:shared.cdata}'"
+    ],
+    "description": "Root-confined header"
+  },
+  "Native function": {
+    "prefix": "repy-native",
+    "body": [
+      "<OPTIMIZE native=True>",
+      "def ${1:total}(values) {",
+      "    result = 0",
+      "    for value in values {",
+      "        result += value",
+      "    }",
+      "    return result",
+      "}"
+    ],
+    "description": "Opt-in native integer reduction"
+  },
+  "Unrolled loop": {
+    "prefix": "repy-unroll",
+    "body": [
+      "<OPTIMIZE unroll=${1:4}>",
+      "for ${2:item} in ${3:values} {",
+      "    ${0:pass}",
+      "}"
+    ],
+    "description": "Opt-in bounded loop unrolling"
+  },
+  "Native status count": {
+    "prefix": "repy-count",
+    "body": [
+      "<OPTIMIZE native=True>",
+      "def ${1:count}(values, target) {",
+      "    total = 0",
+      "    for value in values {",
+      "        if value == target {",
+      "            total += 1",
+      "        }",
+      "    }",
+      "    return total",
+      "}"
+    ],
+    "description": "Native equality count"
+  },
+  "Native maximum": {
+    "prefix": "repy-max",
+    "body": [
+      "<OPTIMIZE native=True>",
+      "def ${1:highest}(values, initial) {",
+      "    best = initial",
+      "    for value in values {",
+      "        if value > best {",
+      "            best = value",
+      "        }",
+      "    }",
+      "    return best",
+      "}"
+    ],
+    "description": "Guarded seeded maximum (development compiler)"
+  },
+  "Native minimum": {
+    "prefix": "repy-min",
+    "body": [
+      "<OPTIMIZE native=True>",
+      "def ${1:lowest}(values, initial) {",
+      "    best = initial",
+      "    for value in values {",
+      "        if value < best {",
+      "            best = value",
+      "        }",
+      "    }",
+      "    return best",
+      "}"
+    ],
+    "description": "Guarded seeded minimum (development compiler)"
+  },
+  "Native dot product": {
+    "prefix": "repy-dot",
+    "body": [
+      "<OPTIMIZE native=True>",
+      "def ${1:dot}(left, right) {",
+      "    total = 0",
+      "    for x, y in zip(left, right) {",
+      "        total += x*y",
+      "    }",
+      "    return total",
+      "}"
+    ],
+    "description": "Guarded integer dot product"
+  },
+  "Native record sum": {
+    "prefix": "repy-record-sum",
+    "body": [
+      "<OPTIMIZE native=True>",
+      "def ${1:total}(records) {",
+      "    result = 0",
+      "    for record in records {",
+      "        result += record['${2:tokens}']",
+      "    }",
+      "    return result",
+      "}"
+    ],
+    "description": "Guarded exact integer record reduction"
+  }
+}
