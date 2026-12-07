@@ -1,0 +1,46 @@
+name: Extension checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - name: Check against the pinned VS Code Python grammar
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/microsoft/vscode/54245a2083e92fd057f732a9fbdd41ef1a995fe4/extensions/python/syntaxes/MagicPython.tmLanguage.json -o "$RUNNER_TEMP/python-grammar.json"
+          REPY_PYTHON_GRAMMAR="$RUNNER_TEMP/python-grammar.json" npm test
+      - run: node --check extension.js
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@v4
+        with:
+          repository: sharktide/restructuredpython
+          ref: a96a15715d54fa7f418107ed939f4356733ffc5c
+          path: compiler-source
+          persist-credentials: false
+      - run: python -m pip install ./compiler-source
+      - run: |
+          repycl examples/syntax.repy
+          repycl examples/native.repy
+          repycl examples/concurrency.repy
+          repycl examples/optimizer.repy
+          repy-inspect examples/optimizer.repy -O3
+          repy examples/project/repyconfig.toml --check
+          repy examples/project/repyconfig.toml -j 2 --incremental
+          repy-inspect examples/direct_c.py --direct-c
+      - run: REPY_PURE_PYTHON=1 repycl examples/native.repy
